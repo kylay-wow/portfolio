@@ -116,8 +116,138 @@ function ProjectList() {
     );
 }
 
+function ContactForm() {
+    const [formData, setFormData] = React.useState({
+        name: '',
+        email: '',
+        message: ''
+    });
+
+    const [errors, setErrors] = React.useState({});
+    const [submitted, setSubmitted] = React.useState(false);
+
+    function handleChange(e) {
+        const { name, value } = e.target;
+
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+
+        setErrors(prev => ({
+            ...prev,
+            [name]: ''
+        }));
+
+        setSubmitted(false);
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+
+        const newErrors = {};
+
+        if (!formData.name.trim()) {
+            newErrors.name = 'Name is required.';
+        }
+
+        if (!formData.email.trim()) {
+            newErrors.email = 'Email is required.';
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+            newErrors.email = 'Please enter a valid email address.';
+        }
+
+        if (!formData.message.trim()) {
+            newErrors.message = 'Message is required.';
+        }
+
+        setErrors(newErrors);
+
+        if (Object.keys(newErrors).length === 0) {
+            setSubmitted(true);
+
+            setFormData({
+                name: '',
+                email: '',
+                message: ''
+            });
+        }
+    }
+
+    return (
+        <div className="contact-form">
+            <h3>SEND ME A MESSAGE.</h3>
+
+            <form onSubmit={handleSubmit} noValidate>
+
+                <div>
+                    <label htmlFor="contact-name">NAME</label>
+                    <input
+                        id="contact-name"
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your name"
+                    />
+                    {errors.name && <p className="form-error">{errors.name}</p>}
+                </div>
+
+                <div>
+                    <label htmlFor="contact-email">EMAIL</label>
+                    <input
+                        id="contact-email"
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="Your email"
+                    />
+                    {errors.email && <p className="form-error">{errors.email}</p>}
+                </div>
+
+                <div>
+                    <label htmlFor="contact-message">MESSAGE</label>
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder="Tell me what's on your mind..."
+                    />
+                    {errors.message && <p className="form-error">{errors.message}</p>}
+                </div>
+
+                <button
+                    type="submit"
+                    disabled={
+                        !formData.name.trim() ||
+                        !formData.email.trim() ||
+                        !formData.message.trim()
+                    }
+                >
+                    SEND MESSAGE ↗
+                </button>
+
+            </form>
+
+            {submitted && (
+                <p className="success-message">
+                    Thank you, your message has been received!
+                </p>
+            )}
+        </div>
+    );
+}
+
 const root = ReactDOM.createRoot(
     document.getElementById("projects-root")
 );
+
+const contactRoot = ReactDOM.createRoot(
+    document.getElementById("contact-form-root")
+);
+
+contactRoot.render(<ContactForm />);
 
 root.render(<ProjectList />);

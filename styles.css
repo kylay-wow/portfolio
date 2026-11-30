@@ -843,3 +843,88 @@ a {
         animation-duration: 0.01ms !important;
     }
 }
+
+.contact-form {
+    max-width: 600px;
+    margin: 50px 0;
+}
+
+.contact-form h3 {
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 25px;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: #222;
+    border: 1px solid #555;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 14px 20px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.contact-form button:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.contact-form button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.contact-form input:invalid,
+.contact-form textarea:invalid {
+    box-shadow: none;
+}
+
+.form-error {
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.success-message {
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    margin-top: 20px;
+}
